@@ -469,6 +469,24 @@ internal static class SelfTest
         Check(Run("<think>plan</think>Hello") == ("plan", "Hello") && Run("<thi", "nk>pl", "an</th", "ink>Hel", "lo") == ("plan", "Hello")
               && Run("<", "think", ">a", "<", "/", "think", ">b") == ("a", "b"),
               "think tags: found whole or split across pieces of the stream");
+        // deleting a memory leaves the index as Save writes it, even when it was edited by hand with CRLF line ends
+        string memDir = Path.Combine(Path.GetTempPath(), "citadel-selftest-mem-" + Guid.NewGuid().ToString("N")[..8]);
+        string savedOverride = Paths.MemoryOverride;
+        try
+        {
+            Directory.CreateDirectory(memDir);
+            Paths.MemoryOverride = memDir;
+            File.WriteAllText(MemoryStore.IndexPath, "`a.md` — first\r\n`b.md` — second\r\n`c.md` — third");
+            File.WriteAllText(Path.Combine(memDir, "b.md"), "b");
+            MemoryStore.Delete("b.md");
+            Check(File.ReadAllText(MemoryStore.IndexPath) == "`a.md` — first\n`c.md` — third\n" && !File.Exists(Path.Combine(memDir, "b.md")),
+                  "memories: deleting one keeps the index tidy (LF line ends, a final one)");
+        }
+        finally
+        {
+            Paths.MemoryOverride = savedOverride;
+            try { Directory.Delete(memDir, true); } catch { }
+        }
         Check(Run("x < y and a <th") == ("", "x < y and a <th") && Run("<think>still thinking</thi") == ("still thinking</thi", "")
               && Run("no tags at all") == ("", "no tags at all"),
               "think tags: a partial tag left at the end is ordinary text");

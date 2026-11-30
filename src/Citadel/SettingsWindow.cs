@@ -356,7 +356,7 @@ internal sealed class SettingsWindow : Window
         saveRules = new Button { Content = tr("Guardar", "Save", "保存"), Padding = new Thickness(12, 4, 12, 4), Margin = new Thickness(8, 0, 0, 0), ToolTip = "Ctrl+S" };
         rulesBox = new TextBox
         {
-            Text = Rules.Load().Replace("\n", Environment.NewLine), AcceptsReturn = true, TextWrapping = TextWrapping.Wrap,
+            Text = Rules.Load().Replace("\r\n", "\n").Replace("\n", Environment.NewLine), AcceptsReturn = true, TextWrapping = TextWrapping.Wrap,
             FontFamily = Theme.Mono, FontSize = 12.5, Padding = new Thickness(10), VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
         };
         void SetDirty(bool dirty)
@@ -366,7 +366,7 @@ internal sealed class SettingsWindow : Window
         }
         rulesBox.TextChanged += (s, e) => SetDirty(true);
         restore.Click += (s, e) => { rulesBox.Text = Rules.DefaultText.Replace("\n", Environment.NewLine); SetDirty(true); };
-        revertRules.Click += (s, e) => { rulesBox.Text = Rules.Load().Replace("\n", Environment.NewLine); SetDirty(false); };
+        revertRules.Click += (s, e) => { rulesBox.Text = Rules.Load().Replace("\r\n", "\n").Replace("\n", Environment.NewLine); SetDirty(false); };
         saveRules.Click += (s, e) => SaveRules();
         rulesStatus = status;
 

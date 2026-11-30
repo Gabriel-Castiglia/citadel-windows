@@ -169,10 +169,12 @@ internal static class MemoryStore
     {
         string path = Path.Combine(Folder, file);
         if (File.Exists(path)) File.Delete(path);
-        var lines = IndexText().Split('\n').ToList();
+        // the index as Save writes it: LF line ends and one at the end of the last line (it was left without)
+        var lines = IndexText().Replace("\r\n", "\n").Split('\n').ToList();
+        if (lines.Count > 0 && lines[^1] == "") lines.RemoveAt(lines.Count - 1);
         int before = lines.Count;
         lines.RemoveAll(l => ParseIndexLine(l)?.file == file);
-        if (lines.Count != before) Paths.WriteText(IndexPath, string.Join("\n", lines));
+        if (lines.Count != before) Paths.WriteText(IndexPath, lines.Count > 0 ? string.Join("\n", lines) + "\n" : "");
     }
 
     /// <summary>Asks the model (without reasoning) to write a memory from the conversation, as JSON.</summary>

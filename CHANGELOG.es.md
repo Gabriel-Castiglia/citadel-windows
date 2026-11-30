@@ -5,6 +5,14 @@ Todos los cambios importantes de Citadel para Windows. Las versiones siguen el
 
 [English](CHANGELOG.md) · Español · [日本語](CHANGELOG.ja.md)
 
+## Sin publicar
+### Corregido
+
+- Borrar una memoria en Configuración dejaba el índice de memorias sin el fin de línea de su última línea, y con los
+  fines de línea de Windows si se había editado a mano; ahora se escribe igual que al guardar una memoria.
+- Las reglas editadas fuera de Citadel con fines de línea de Windows mostraban un salto de línea de más por línea en
+  Configuración.
+
 ## 1.4.0 - 2026-11-27
 ### Agregado
 

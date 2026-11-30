@@ -4,6 +4,13 @@ All notable changes to Citadel for Windows. Versions follow [semantic versioning
 
 English · [Español](CHANGELOG.es.md) · [日本語](CHANGELOG.ja.md)
 
+## Unreleased
+### Fixed
+
+- Deleting a memory in Settings left the memory index without the line end of its last line, and with the
+  Windows line ends of a hand-edited index; it is now written as saving a memory writes it.
+- Rules edited outside Citadel with Windows line ends showed an extra line break per line in Settings.
+
 ## 1.4.0 - 2026-11-27
 ### Added
 
