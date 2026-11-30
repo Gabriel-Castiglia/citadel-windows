@@ -200,7 +200,7 @@ internal sealed class SettingsWindow : Window
         {
             Text = tr("El color se usa en los botones, la selección y el ícono de la ventana y de la barra de tareas mientras Citadel está abierto. El acceso directo conserva el ícono verde.",
                       "The colour is used for the buttons, the selection and the icon of the window and the taskbar while Citadel is open. The shortcut keeps the green icon.",
-                      "この色は、Citadel を開いている間、ボタン、選択範囲、ウィンドウとタスク バーのアイコンに使われます。ショートカットのアイコンは緑のままです。"),
+                      "この色は、Citadel を開いている間、ボタン、選択範囲、ウィンドウとタスク バーのアイコンに使われます。ショートカットのアイコンはグリーンのままです。"),
             FontSize = 12, Foreground = Theme.Secondary, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 0),
         });
         return new ScrollViewer { Content = panel, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };

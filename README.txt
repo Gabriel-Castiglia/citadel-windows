@@ -1,7 +1,7 @@
 Citadel for Windows
 ===================
 
-Gabriel Castiglia · November 30, 2026 · version 1.4.1 · GPL-2.0 license
+Gabriel Castiglia · November 30, 2026 · version 1.4.2 · GPL-2.0 license
 
 English · Español (README.es.txt) · 日本語 (README.ja.txt)
 
@@ -15,8 +15,9 @@ connects to Ollama at 127.0.0.1:11434, unless you choose to reach Ollama on anot
 yours through SSH (see Ollama on another computer); the only other connection is the daily check for
 a new version on GitHub (see Updates), which sends nothing of yours. It is written in C# with .NET
 10 and WPF, uses the Windows 11 style, dark, light or as Windows, in one of twelve colours, and its
-interface is in English, Spanish and Japanese. A macOS version with the same features lives in its
-own repository, https://github.com/Gabriel-Castiglia/citadel.
+interface is in English, Spanish and Japanese. A macOS version and a Linux version with the same
+features live in their own repositories, https://github.com/Gabriel-Castiglia/citadel and
+https://github.com/Gabriel-Castiglia/citadel-linux.
 
 Citadel is a chat window, not an agent. The model cannot open files, run commands or browse the web.
 What it gets is what you type, the text files you attach, a set of rules sent with every request
@@ -110,7 +111,7 @@ The answer appears as it is written, rendered as Markdown: headings, lists, tabl
 inline code, links, and code blocks in a monospaced box with their own Copy button. A link opens in
 the web browser, and pointing at it shows its address. The whole answer can be selected with the
 mouse. Under each answer are a Copy button for the whole answer, the model, its speed in tokens per
-second and the seconds it took.
+second, the seconds it took and, if Reason was on, "reasoned".
 
 Citadel opens one window at a time: starting it again (from the Start menu, for example) brings the
 open window to the front, restored if it was minimized. The window opens where it was closed and
@@ -171,7 +172,7 @@ Ollama does not answer, the same line says how to start it, or gives the SSH err
 Reason
 ------
 
-The Reason button makes the model think before it answers; it fills with the accent color while it
+The Reason button makes the model think before it answers; it fills with the accent colour while it
 is on. The reasoning goes in a dimmed block above the answer. The block stays folded, showing the
 latest line while the model thinks, and opens with a click. Reason is slower and much more accurate
 on arithmetic, counting letters or words, logic and dates. Without it, the model answers at once and
@@ -228,8 +229,8 @@ Settings
 The Settings button at the bottom of the sidebar (or Ctrl+,) opens a window with four tabs.
 
   Tab          What it holds
-  ------------ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  Memories     The memory folder (Choose…, or Default to go back to %APPDATA%\Citadel\memories), the list of memories with their index lines, Open folder, Show in File Explorer for each memory, and Delete, which asks first and removes the file and its index line.
+  ------------ --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Memories     The memory folder (Choose…, or Default to go back to %APPDATA%\Citadel\memories), the list of memories with their index lines, Refresh (reads the folder again), Open folder, Show in File Explorer for each memory, and Delete, which asks first and removes the file and its index line.
   Rules        The rules sent at the start of every request, editable. Save (Ctrl+S) writes them; Revert discards the changes; Restore defaults puts back the original rules.
   Ollama       Where Ollama runs: on this computer (127.0.0.1:11434), or on another one through SSH (see Ollama on another computer). Apply and test connects at once and lists the models found.
   Appearance   The interface language (see Language), As Windows, Light or Dark, and the colour of the buttons and the icon (see Theme and colour).
@@ -385,7 +386,7 @@ Files
   Downloaded update, and the text being typed while it installs                                                                                                                      %TEMP%\CitadelUpdate\
 
 Files are written in UTF-8 without a byte order mark. Conversations are plain JSON in the same
-format as the macOS version, so they can be copied between the two.
+format as the macOS and Linux versions, so they can be copied between the three.
 
 Building from source
 --------------------
@@ -446,7 +447,7 @@ Technical notes
 ---------------
 
 - The windows use WPF's Fluent theme (Application.ThemeMode), dark or light as chosen, which .NET 10
-  still marks as experimental (warning WPF0001, silenced in the project file). The accent color is
+  still marks as experimental (warning WPF0001, silenced in the project file). The accent colour is
   the one chosen in Settings → Appearance (green by default).
 - Answers are shown in a read-only rich text box holding a flow document, so a whole answer can be
   selected and copied. Code blocks are embedded boxes with their own Copy button.

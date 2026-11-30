@@ -1,6 +1,6 @@
 # Citadel para Windows
 
-Gabriel Castiglia · 30 de noviembre de 2026 · versión 1.4.1 · licencia GPL-2.0
+Gabriel Castiglia · 30 de noviembre de 2026 · versión 1.4.2 · licencia GPL-2.0
 
 [English](README.md) · Español · [日本語](README.ja.md)
 
@@ -15,8 +15,9 @@ computadora tuya por SSH (ver [Ollama en otra computadora](#ollama-en-otra-compu
 otra conexión es la búsqueda diaria de una versión nueva en GitHub (ver
 [Actualizaciones](#actualizaciones)), que no envía nada tuyo. Está escrita en C# con .NET 10 y WPF, usa
 el estilo de Windows 11, oscuro, claro o como Windows, en uno de doce colores, y su interfaz está en
-inglés, en español y en japonés. La versión para macOS, con las mismas funciones, tiene su propio repositorio:
-<https://github.com/Gabriel-Castiglia/citadel>.
+inglés, en español y en japonés. Las versiones para macOS y para Linux, con las mismas funciones, tienen sus
+propios repositorios: <https://github.com/Gabriel-Castiglia/citadel> y
+<https://github.com/Gabriel-Castiglia/citadel-linux>.
 
 Citadel es una ventana de chat, no un agente. El modelo no puede abrir archivos, ejecutar comandos ni
 navegar por la web. Recibe lo que escribes, los archivos de texto que adjuntas, unas reglas que van con
@@ -116,8 +117,8 @@ nueva. La respuesta aparece a medida que se escribe, con formato Markdown: títu
 citas, negrita, código en línea, enlaces y bloques de código en un recuadro de letra monoespaciada con su
 propio botón Copiar. Un enlace se abre en el navegador, y al pasar el puntero por encima muestra su
 dirección. La respuesta entera se puede seleccionar con el mouse. Debajo de cada respuesta están el
-botón Copiar de la respuesta entera, el modelo, su velocidad en tokens por segundo y los segundos que
-tardó.
+botón Copiar de la respuesta entera, el modelo, su velocidad en tokens por segundo, los segundos que
+tardó y, si Razonar estaba activo, «razonado».
 
 Citadel abre una sola ventana: si lo vuelves a abrir (desde el menú Inicio, por ejemplo), trae al frente
 la ventana que ya está abierta, restaurada si estaba minimizada. La ventana se abre donde se cerró y con
@@ -241,7 +242,7 @@ El botón Ajustes, abajo en la barra lateral (o Ctrl+,), abre una ventana con cu
 
 | Pestaña | Qué contiene |
 |---|---|
-| Memorias | La carpeta de memorias (Elegir…, o Por defecto para volver a `%APPDATA%\Citadel\memories`), la lista de memorias con su línea del índice, Abrir carpeta, Mostrar en el Explorador para cada memoria, y Eliminar, que pide confirmación y borra el archivo y su línea del índice. |
+| Memorias | La carpeta de memorias (Elegir…, o Por defecto para volver a `%APPDATA%\Citadel\memories`), la lista de memorias con su línea del índice, Actualizar (vuelve a leer la carpeta), Abrir carpeta, Mostrar en el Explorador para cada memoria, y Eliminar, que pide confirmación y borra el archivo y su línea del índice. |
 | Reglas | Las reglas que van al principio de cada pedido, editables. Guardar (Ctrl+S) las escribe; Descartar cambios deshace lo editado; Restaurar las originales vuelve a las reglas de fábrica. |
 | Ollama | Dónde corre Ollama: en esta computadora (127.0.0.1:11434), o en otra por SSH (ver [Ollama en otra computadora](#ollama-en-otra-computadora)). Aplicar y probar se conecta enseguida y lista los modelos que encuentra. |
 | Apariencia | El idioma de la interfaz (ver [Idioma](#idioma)), Como Windows, Claro u Oscuro, y el color de los botones y del ícono (ver [Tema y color](#tema-y-color)). |
@@ -390,12 +391,12 @@ siguiente.
 | Reglas | `%APPDATA%\Citadel\rules.md` |
 | Memorias (carpeta por defecto) | `%APPDATA%\Citadel\memories\`, con `_index.md` |
 | Ajustes (idioma, modelo, Razonar, carpeta de memorias, dónde corre Ollama y destino SSH, apariencia, color, «Abrir después de exportar», posición de la ventana y si estaba maximizada) | `%APPDATA%\Citadel\settings.json` |
-| Registro de errores, si algo falla | `%APPDATA%\Citadel\citadel.log`; al pasar de 512 KB pasa a llamarse `citadel.old.log` y empieza uno nuevo |
+| Registro de errores, si algo falla | `%APPDATA%\Citadel\citadel.log`; al superar 512 KB se renombra `citadel.old.log` y empieza uno nuevo |
 | Fecha de la última búsqueda de actualizaciones | `%APPDATA%\Citadel\update-check.txt` |
 | Actualización descargada, y el texto que se estaba escribiendo mientras se instala | `%TEMP%\CitadelUpdate\` |
 
 Los archivos se escriben en UTF-8 sin marca de orden de bytes. Las conversaciones son JSON simple con el
-mismo formato que la versión para macOS, así que se pueden copiar de una a otra.
+mismo formato que las versiones para macOS y para Linux, así que se pueden copiar entre las tres.
 
 ## Compilar desde el código
 

@@ -4,6 +4,13 @@ All notable changes to Citadel for Windows. Versions follow [semantic versioning
 
 English · [Español](CHANGELOG.es.md) · [日本語](CHANGELOG.ja.md)
 
+## 1.4.2 - 2026-11-30
+### Changed
+
+- The Japanese name of the green accent is the same in Settings → Appearance and in its note (グリーン).
+- The documentation mentions the Linux version, whose conversations are the same files, and the Refresh button and the
+  "reasoned" mark; the manuals were made again.
+
 ## 1.4.1 - 2026-11-30
 ### Changed
 

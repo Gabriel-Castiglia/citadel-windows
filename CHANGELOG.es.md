@@ -5,6 +5,13 @@ Todos los cambios importantes de Citadel para Windows. Las versiones siguen el
 
 [English](CHANGELOG.md) · Español · [日本語](CHANGELOG.ja.md)
 
+## 1.4.2 - 2026-11-30
+### Cambiado
+
+- El nombre japonés del color verde es el mismo en Ajustes → Apariencia y en su nota (グリーン).
+- La documentación menciona la versión para Linux, cuyas conversaciones son los mismos archivos, y el botón Actualizar
+  y la marca «razonado»; se volvieron a generar los manuales.
+
 ## 1.4.1 - 2026-11-30
 ### Cambiado
 
