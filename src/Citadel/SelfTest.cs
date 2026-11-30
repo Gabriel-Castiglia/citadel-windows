@@ -320,8 +320,15 @@ internal static class SelfTest
                     { "name": "release.sig", "browser_download_url": "https://example.invalid/release.sig" } ] }
                 """);
             Check(release.Tag == "1.3.0" && release.SetupUrl.EndsWith("/citadel-setup.exe") && release.SumsUrl.EndsWith("/SHA256SUMS.txt") && release.Page.EndsWith("/v1.3.0")
-                  && release.SigUrl.EndsWith("/release.sig"),
+                  && release.SigUrl.EndsWith("/release.sig") && release.SetupSigUrl == null,
                   "update: the release gives its version, page, setup, hashes and signature");
+            var signedSetup = MainWindow.ParseRelease("""
+                { "tag_name": "v1.4.1", "assets": [
+                    { "name": "citadel-setup.exe.sig", "browser_download_url": "https://example.invalid/s.sig" },
+                    { "name": "citadel-setup.exe", "browser_download_url": "https://example.invalid/citadel-setup.exe" } ] }
+                """);
+            Check(signedSetup.SetupSigUrl?.EndsWith("/s.sig") == true && signedSetup.SetupUrl.EndsWith("/citadel-setup.exe") && signedSetup.SumsUrl == null,
+                  "update: a release from 1.4.1 on gives the setup program's own signature");
             // release.sig: real signatures by the author's two keys (the PC's, the Mac's) of the same bytes; any change is refused
             var signedSums = System.Text.Encoding.UTF8.GetBytes("0123456789abcdef0123456789abcdef0123456789abcdef0123456789ABCDEF  Vigia-Setup-9.9.9.exe\n"
                                                                 + "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff *Vigia_Manual_EN.pdf\n");

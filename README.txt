@@ -1,7 +1,7 @@
 Citadel for Windows
 ===================
 
-Gabriel Castiglia · November 27, 2026 · version 1.4.0 · GPL-2.0 license
+Gabriel Castiglia · November 30, 2026 · version 1.4.1 · GPL-2.0 license
 
 English · Español (README.es.txt) · 日本語 (README.ja.txt)
 
@@ -72,11 +72,11 @@ Updates
 
 Citadel looks for a newer version once a day, a few seconds after it starts, and About → Check for
 updates looks at once. When an installed Citadel finds one, it asks a single question: Update now,
-What's new (opens the release page) or Later. Update now does the rest by itself: it checks that the
-release's SHA256SUMS.txt carries the author's signature (release.sig, checked against two keys built
-into Citadel; a release without a valid one installs nothing and can only be downloaded by hand from
-its page), downloads citadel-setup.exe, checks it against that SHA256SUMS.txt (a file that does not
-match is deleted and never run), closes Citadel, installs the new version in silence with the
+What's new (opens the release page) or Later. Update now does the rest by itself: it downloads
+citadel-setup.exe with the author's signature of it (citadel-setup.exe.sig, checked against two keys
+built into Citadel; a file it does not validate is deleted and never run, and a release without a
+valid signature can only be downloaded by hand from its page; an earlier release is checked through
+its signed SHA256SUMS.txt instead), closes Citadel, installs the new version in silence with the
 language chosen when Citadel was installed, and opens Citadel again. Windows asks for administrator
 rights, as in any installation. If an answer is being written, Citadel first asks whether to wait
 for it or stop it, so it is saved in its conversation; the text being typed, its attachments and the
@@ -397,8 +397,8 @@ With the .NET 10 SDK <https://dotnet.microsoft.com/download> installed:
 
 The first command builds the program. The second builds everything in dist: the stand-alone
 Citadel.exe, citadel.msi and citadel-setup.exe; the WiX Toolset 5 is restored automatically as a
-NuGet package. The script writes no hashes and signs nothing: SHA256SUMS.txt and its signature,
-release.sig, which updates use to check the setup, are computed and published separately when a
+NuGet package. The script writes no hashes and signs nothing: the signature of the setup program,
+citadel-setup.exe.sig, which updates use to check it, is made and published separately when a
 version is released. The version is set in one place, src\Citadel\Citadel.csproj, and the installers
 and the About window read it from there.
 

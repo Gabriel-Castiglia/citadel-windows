@@ -5,7 +5,12 @@ Todos los cambios importantes de Citadel para Windows. Las versiones siguen el
 
 [English](CHANGELOG.md) · Español · [日本語](CHANGELOG.ja.md)
 
-## Sin publicar
+## 1.4.1 - 2026-11-30
+### Cambiado
+
+- **Las actualizaciones comprueban la firma del instalador** (`citadel-setup.exe.sig`, con una de las dos claves del
+  autor). Una versión sin ella se sigue comprobando como antes, por su `SHA256SUMS.txt` firmado.
+
 ### Corregido
 
 - Borrar una memoria en Configuración dejaba el índice de memorias sin el fin de línea de su última línea, y con los

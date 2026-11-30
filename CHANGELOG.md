@@ -4,7 +4,12 @@ All notable changes to Citadel for Windows. Versions follow [semantic versioning
 
 English · [Español](CHANGELOG.es.md) · [日本語](CHANGELOG.ja.md)
 
-## Unreleased
+## 1.4.1 - 2026-11-30
+### Changed
+
+- **Updates check the setup program's own signature** (`citadel-setup.exe.sig`, by one of the author's two keys). A
+  release without it is still checked as before, through its signed `SHA256SUMS.txt`.
+
 ### Fixed
 
 - Deleting a memory in Settings left the memory index without the line end of its last line, and with the

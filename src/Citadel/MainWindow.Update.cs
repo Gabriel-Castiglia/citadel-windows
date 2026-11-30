@@ -27,6 +27,8 @@ internal sealed class ReleaseInfo
     public string Tag { get; init; } = "";
     public string Page { get; init; }
     public string SetupUrl { get; init; }
+    /// <summary>citadel-setup.exe.sig: the author's signature of the setup program's own bytes (from 1.4.1).</summary>
+    public string SetupSigUrl { get; init; }
     public string SumsUrl { get; init; }
     /// <summary>release.sig: the author's signature of SHA256SUMS.txt (ReleaseSignature.cs).</summary>
     public string SigUrl { get; init; }
@@ -34,9 +36,10 @@ internal sealed class ReleaseInfo
 
 /// <summary>
 /// About → Check for updates (and once a day by itself): when GitHub has a newer release, one question, and
-/// then everything happens alone. citadel-setup.exe is downloaded and checked against the release's
-/// SHA256SUMS.txt, which must carry the author's signature (release.sig, ReleaseSignature.cs: without a valid one
-/// nothing is downloaded); a file that does not match is deleted, never run. An answer being written is waited for
+/// then everything happens alone. citadel-setup.exe is downloaded with the author's signature of it
+/// (citadel-setup.exe.sig, ReleaseSignature.cs) and checked; a release made before that has none, and its setup is
+/// checked against its SHA256SUMS.txt, which must carry the author's signature (release.sig: without a valid one
+/// nothing is downloaded). A file that does not validate is deleted, never run. An answer being written is waited for
 /// or stopped, as the user chooses, so it is saved; the text being typed, its attachments and the open
 /// conversation are kept for the next start. The setup runs in silence keeping the language chosen when
 /// Citadel was installed, waits for this window to be gone, and opens Citadel again. A stand-alone
@@ -104,13 +107,14 @@ internal sealed partial class MainWindow
     {
         using var doc = JsonDocument.Parse(json);
         var root = doc.RootElement;
-        string setup = null, sums = null, sig = null;
+        string setup = null, setupSig = null, sums = null, sig = null;
         if (root.TryGetProperty("assets", out var assets))
             foreach (var a in assets.EnumerateArray())
             {
                 string name = a.GetProperty("name").GetString() ?? "";
                 string url = a.GetProperty("browser_download_url").GetString();
                 if (name.Equals(SetupAsset, StringComparison.OrdinalIgnoreCase)) setup = url;
+                else if (name.Equals(SetupAsset + ".sig", StringComparison.OrdinalIgnoreCase)) setupSig = url;
                 else if (name.Equals(SumsAsset, StringComparison.OrdinalIgnoreCase)) sums = url;
                 else if (name.Equals(ReleaseSignature.AssetName, StringComparison.OrdinalIgnoreCase)) sig = url;
             }
@@ -119,6 +123,7 @@ internal sealed partial class MainWindow
             Tag = (root.GetProperty("tag_name").GetString() ?? "").Trim().TrimStart('v', 'V'),
             Page = root.TryGetProperty("html_url", out var page) ? page.GetString() : null,
             SetupUrl = setup,
+            SetupSigUrl = setupSig,
             SumsUrl = sums,
             SigUrl = sig,
         };
@@ -189,7 +194,7 @@ internal sealed partial class MainWindow
             // A window that is busy with a dialog of its own is not interrupted by the daily check.
             if (!interactive && OwnedWindows.Cast<Window>().Any(w => w is MemoryPreviewWindow)) return;
             string title = tr("Hay una versión nueva de Citadel: {0}", "A new version of Citadel is available: {0}", "Citadel の新しいバージョンがあります: {0}", release.Tag);
-            if (!IsInstalledCopy() || release.SetupUrl == null || release.SumsUrl == null || release.SigUrl == null)
+            if (!IsInstalledCopy() || release.SetupUrl == null || (release.SetupSigUrl == null && (release.SumsUrl == null || release.SigUrl == null)))
             {
                 // A stand-alone Citadel.exe, or a release without its setup or its hashes: only the page.
                 string why = IsInstalledCopy()
@@ -240,15 +245,21 @@ internal sealed partial class MainWindow
             string file = Path.Combine(UpdateDir, SetupAsset);
             using (var http = NewHttp(TimeSpan.FromMinutes(15)))
             {
-                // The author's signature of the hashes first (ReleaseSignature.cs): without a valid one nothing is
-                // downloaded or run, so a release someone else put on the page never installs itself.
-                byte[] sums = await http.GetByteArrayAsync(release.SumsUrl);
-                if (!ReleaseSignature.Valid(sums, await http.GetStringAsync(release.SigUrl)))
-                    throw new InvalidOperationException(tr("La versión publicada no trae una firma válida del autor: no se instaló nada. Se puede bajar a mano desde su página.",
-                                                           "The release does not carry a valid signature of the author: nothing was installed. It can be downloaded by hand from its page.",
-                                                           "このリリースには作者の有効な署名がないため、何もインストールしませんでした。リリース ページから手動でダウンロードできます。"));
-                string expected = HashFor(System.Text.Encoding.UTF8.GetString(sums), SetupAsset)
-                    ?? throw new InvalidOperationException(tr("{0} no trae el hash de {1}.", "{0} has no hash for {1}.", "{0} に {1} のハッシュがありません。", SumsAsset, SetupAsset));
+                // The author's signature first (ReleaseSignature.cs): without a valid one nothing is run, so a
+                // release someone else put on the page never installs itself. The setup program's own signature
+                // when the release has it; else the signed hash list of an earlier release, before the download.
+                string badSignature = tr("La versión publicada no trae una firma válida del autor: no se instaló nada. Se puede bajar a mano desde su página.",
+                                         "The release does not carry a valid signature of the author: nothing was installed. It can be downloaded by hand from its page.",
+                                         "このリリースには作者の有効な署名がないため、何もインストールしませんでした。リリース ページから手動でダウンロードできます。");
+                string setupSignature = null, expected = null;
+                if (release.SetupSigUrl != null) setupSignature = await http.GetStringAsync(release.SetupSigUrl);
+                else
+                {
+                    byte[] sums = await http.GetByteArrayAsync(release.SumsUrl);
+                    if (!ReleaseSignature.Valid(sums, await http.GetStringAsync(release.SigUrl))) throw new InvalidOperationException(badSignature);
+                    expected = HashFor(System.Text.Encoding.UTF8.GetString(sums), SetupAsset)
+                        ?? throw new InvalidOperationException(tr("{0} no trae el hash de {1}.", "{0} has no hash for {1}.", "{0} に {1} のハッシュがありません。", SumsAsset, SetupAsset));
+                }
                 using (var resp = await http.GetAsync(release.SetupUrl, HttpCompletionOption.ResponseHeadersRead))
                 {
                     resp.EnsureSuccessStatusCode();
@@ -270,7 +281,15 @@ internal sealed partial class MainWindow
                         }
                     }
                 }
-                if (!await VerifyDownload(file, expected))
+                if (setupSignature != null)
+                {
+                    if (!ReleaseSignature.Valid(await File.ReadAllBytesAsync(file), setupSignature))
+                    {
+                        try { File.Delete(file); } catch { }
+                        throw new InvalidOperationException(badSignature);
+                    }
+                }
+                else if (!await VerifyDownload(file, expected))
                     throw new InvalidOperationException(tr("El archivo descargado no coincide con su hash: se borró y no se instaló nada.",
                                                            "The downloaded file does not match its hash: it was deleted and nothing was installed.",
                                                            "ダウンロードしたファイルがハッシュと一致しないため、削除しました。何もインストールしていません。"));

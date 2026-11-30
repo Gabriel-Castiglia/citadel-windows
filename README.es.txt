@@ -1,7 +1,7 @@
 Citadel para Windows
 ====================
 
-Gabriel Castiglia · 27 de noviembre de 2026 · versión 1.4.0 · licencia GPL-2.0
+Gabriel Castiglia · 30 de noviembre de 2026 · versión 1.4.1 · licencia GPL-2.0
 
 English (README.txt) · Español · 日本語 (README.ja.txt)
 
@@ -75,17 +75,16 @@ Actualizaciones
 Citadel busca una versión nueva una vez por día, unos segundos después de arrancar, y Acerca de →
 Buscar actualizaciones busca en el momento. Si un Citadel instalado encuentra una, hace una sola
 pregunta: Actualizar ahora, Ver novedades (abre la página de la versión) o Más tarde. Actualizar
-ahora hace el resto solo: comprueba que el SHA256SUMS.txt de la versión lleve la firma del autor
-(release.sig, que se comprueba con dos claves que trae Citadel; una versión sin firma válida no
-instala nada y solo se puede bajar a mano desde su página), descarga citadel-setup.exe y lo
-comprueba con ese SHA256SUMS.txt (un archivo que no coincide se borra y nunca se ejecuta), cierra
-Citadel, instala la versión nueva en silencio con el idioma elegido al instalar Citadel y vuelve a
-abrirlo. Windows pide permisos de administrador, como en cualquier instalación. Si se está
-escribiendo una respuesta, Citadel primero pregunta si esperarla o detenerla, así queda guardada en
-su conversación; el texto que se estaba escribiendo, sus adjuntos y la conversación abierta vuelven
-después del reinicio. Después de la actualización, un aviso arriba de la ventana dice «Citadel se
-actualizó a la versión …». Si la instalación falla o se rechaza, se vuelve a abrir la versión
-anterior.
+ahora hace el resto solo: descarga citadel-setup.exe con la firma del autor (citadel-setup.exe.sig,
+que se comprueba con dos claves que trae Citadel; un archivo que la firma no valida se borra y nunca
+se ejecuta, y una versión sin firma válida solo se puede bajar a mano desde su página; una versión
+anterior se comprueba en cambio por su SHA256SUMS.txt firmado), cierra Citadel, instala la versión
+nueva en silencio con el idioma elegido al instalar Citadel y vuelve a abrirlo. Windows pide
+permisos de administrador, como en cualquier instalación. Si se está escribiendo una respuesta,
+Citadel primero pregunta si esperarla o detenerla, así queda guardada en su conversación; el texto
+que se estaba escribiendo, sus adjuntos y la conversación abierta vuelven después del reinicio.
+Después de la actualización, un aviso arriba de la ventana dice «Citadel se actualizó a la versión
+…». Si la instalación falla o se rechaza, se vuelve a abrir la versión anterior.
 
 El Citadel.exe independiente no puede actualizarse solo: cuando hay una versión nueva ofrece Abrir
 la página o Más tarde.
@@ -414,10 +413,10 @@ Con el SDK de .NET 10 <https://dotnet.microsoft.com/download> instalado:
 
 El primer comando compila el programa. El segundo genera todo en dist: el Citadel.exe independiente,
 citadel.msi y citadel-setup.exe; el WiX Toolset 5 se descarga solo como paquete de NuGet. El script
-no escribe sumas de comprobación ni firma nada: SHA256SUMS.txt y su firma, release.sig, con los que
-las actualizaciones comprueban el instalador, se calculan y se publican aparte al crear la versión.
-La versión se fija en un solo lugar, src\Citadel\Citadel.csproj, y los instaladores y la ventana
-Acerca de la leen de ahí.
+no escribe sumas de comprobación ni firma nada: la firma del instalador, citadel-setup.exe.sig, con
+la que las actualizaciones lo comprueban, se hace y se publica aparte al crear la versión. La
+versión se fija en un solo lugar, src\Citadel\Citadel.csproj, y los instaladores y la ventana Acerca
+de la leen de ahí.
 
 El programa tiene dos modos para mantenimiento. Los dos aceptan --data-folder <carpeta> para usar
 otra carpeta en lugar de %APPDATA%\Citadel, así nunca tocan las conversaciones reales.
